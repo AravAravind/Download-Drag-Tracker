@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Download Drag Tracker",
+  "version": "1.2",
+  "description": "Remembers when you drag a download link from a page and warns you when you open it again. Supports export, import, listing and clearing saved pages.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download Drag Tracker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

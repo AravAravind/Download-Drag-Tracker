@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Download Drag Tracker</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 10px;
+        width: 320px;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 4px 0;
+        font-size: 13px;
+      }
+      .count {
+        font-weight: bold;
+      }
+      button, label.import-label {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        font-size: 13px;
+        cursor: pointer;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        background: #f0f0f0;
+      }
+      button:hover, label.import-label:hover {
+        background: #e0e0e0;
+      }
+      #importFile {
+        display: none;
+      }
+      .buttons {
+        margin-top: 6px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      small {
+        font-size: 11px;
+        color: #666;
+      }
+      #listContainer {
+        margin-top: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 4px;
+        background: #fafafa;
+      }
+      #pageList {
+        list-style: none;
+        padding-left: 4px;
+        margin: 0;
+      }
+      #pageList li {
+        font-size: 11px;
+        margin-bottom: 4px;
+        word-break: break-all;
+      }
+      #emptyMessage {
+        font-size: 11px;
+        color: #777;
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-row">
+      <h1>Download Drag Tracker</h1>
+      <button id="clearBtn" type="button">Clear All</button>
+    </div>
+    <p>Saved pages: <span id="count" class="count">0</span></p>
+    <div class="buttons">
+      <button id="exportBtn" type="button">Export</button>
+      <label for="importFile" class="import-label">Import</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+    </div>
+    <div id="listContainer">
+      <div id="emptyMessage">No pages saved yet.</div>
+      <ul id="pageList"></ul>
+    </div>
+    <p><small>Export creates a JSON backup. Import restores from a file. Clear All wipes the saved list.</small></p>
+    <script src="popup.js"></script>
+  </body>
+</html>
